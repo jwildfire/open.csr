@@ -3,7 +3,7 @@ title: "Subject Disposition"
 study: CDISCPILOT01
 population_label: "Intent-to-Treat Analysis Set"
 cutoff: "2014-07-01"
-source: "Source: adsl (pharmaverseadam). Data cut-off: 2014-07-01."
+source: "Source: adsl (CDISCPILOT01 ADaM package, phuse-org/phuse-scripts). Data cut-off: 2014-07-01."
 footnotes:
   - "Percentages are based on the number of randomised subjects in each treatment group."
   - "The ADSL shipped in pharmaverseadam carries no DCSREAS/DCDECOD, so the reason for discontinuation is derived: 'Death' where DTHFL = 'Y', otherwise 'Other / not specified'."

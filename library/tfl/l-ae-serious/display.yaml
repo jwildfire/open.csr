@@ -3,7 +3,7 @@ title: "Listing of Serious Adverse Events"
 study: CDISCPILOT01
 population_label: "Safety Analysis Set"
 cutoff: "2014-07-01"
-source: "Source: adae (pharmaverseadam). Data cut-off: 2014-07-01."
+source: "Source: adae (CDISCPILOT01 ADaM package, phuse-org/phuse-scripts). Data cut-off: 2014-07-01."
 footnotes:
   - "One row per serious adverse event record (AESER = 'Y')."
   - "Study day is relative to the first dose of study drug."

@@ -1,15 +1,15 @@
 id: t-exposure
-title: "Extent of Exposure to Study Drug"
+title: "Summary of Planned Exposure to Study Drug, as of End of Study"
 study: CDISCPILOT01
 population_label: "Safety Analysis Set"
 cutoff: "2014-07-01"
-source: "Source: adex, adsl (pharmaverseadam). Data cut-off: 2014-07-01."
+source: "Source: adsl (CDISCPILOT01 ADaM package, phuse-org/phuse-scripts). Data cut-off: 2014-07-01."
 footnotes:
-  - "Duration, total dose, average daily dose and dose intensity are the overall-study ADEX parameters TDURD, TDOSE, AVDDSE and TDOSINT respectively."
-  - "Exposure categories are cumulative: a subject exposed for 200 days is counted in every category up to 180 days."
-  - "Q1 and Q3 are type-2 (SAS-compatible) quantiles, as computed by {cards}; they differ from R\u2019s default type-7 quantiles."
-  - "Percentages are based on the number of subjects in the safety analysis set for each treatment group."
-  - "Placebo subjects have no ADEX dose-intensity (TDOSINT) records because planned placebo dose is zero; the dose-intensity rows are therefore empty for that column."
+  - "Average daily dose and cumulative dose are the subject-level AVGDD and CUMDOSE the study's own ADaM package carries; no exposure (ADEX) dataset is used. End of study is Week 26 or early termination."
+  - "The reference report (Table 14-4.01) presents completers at Week 24 and the safety population as two column groups. This display presents the same statistics with the two populations as row blocks under one set of treatment columns; no number differs."
+  - "Completers at Week 24 are the subjects flagged COMP24FL = 'Y' in the safety analysis set: 60, 28 and 30 subjects."
+  - "Duration of treatment (ADSL TRTDUR, days from first to last dose inclusive) and the cumulative exposure categories over it are not part of the reference table; they are carried here because the narrative in Section 12.1 quotes them. A subject treated for 200 days is counted in every category up to 180 days."
+  - "Placebo subjects have a planned dose of zero, so every placebo dose statistic is 0. The Total column pools the three treatment groups."
 columns:
   order: [Placebo, "Xanomeline Low Dose", "Xanomeline High Dose", Total]
 format:
@@ -18,35 +18,51 @@ format:
     mean: 1
     sd: 2
     median: 1
-    min: 0
-    max: 0
+    min: 1
+    max: 1
 rows:
-  - { label: "Duration of exposure (days)", section: true }
-  - { analysis: duration, variable: AVAL, pattern: "{N}", label: "n", indent: 1 }
-  - { analysis: duration, variable: AVAL, pattern: mean_sd, label: "Mean (SD)", indent: 1 }
-  - { analysis: duration, variable: AVAL, pattern: median, label: "Median", indent: 1 }
-  - { analysis: duration, variable: AVAL, pattern: q1_q3, label: "Q1, Q3", indent: 1 }
-  - { analysis: duration, variable: AVAL, pattern: range, label: "Min, Max", indent: 1 }
-  - { label: "Total dose administered (mg)", section: true }
-  - { analysis: total_dose, variable: AVAL, pattern: mean_sd, label: "Mean (SD)", indent: 1,
-      digits: { mean: 1, sd: 1 } }
-  - { analysis: total_dose, variable: AVAL, pattern: median, label: "Median", indent: 1 }
-  - { analysis: total_dose, variable: AVAL, pattern: range, label: "Min, Max", indent: 1 }
-  - { label: "Average daily dose (mg)", section: true }
-  - { analysis: avg_daily_dose, variable: AVAL, pattern: mean_sd, label: "Mean (SD)", indent: 1,
-      digits: { mean: 2, sd: 2 } }
-  - { analysis: avg_daily_dose, variable: AVAL, pattern: median, label: "Median", indent: 1,
-      digits: { median: 2 } }
-  - { label: "Overall dose intensity (%)", section: true }
-  - { analysis: dose_intensity, variable: AVAL, pattern: "{N}", label: "n", indent: 1 }
-  - { analysis: dose_intensity, variable: AVAL, pattern: mean_sd, label: "Mean (SD)", indent: 1,
-      digits: { mean: 1, sd: 2 } }
-  - { analysis: dose_intensity, variable: AVAL, pattern: median, label: "Median", indent: 1 }
-  - { label: "Cumulative exposure, n (%)", section: true }
-  - { analysis: dur_any, label: "≥ 1 day", pattern: n_pct, indent: 1 }
-  - { analysis: dur_30, label: "≥ 30 days", pattern: n_pct, indent: 1 }
-  - { analysis: dur_90, label: "≥ 90 days", pattern: n_pct, indent: 1 }
-  - { analysis: dur_180, label: "≥ 180 days", pattern: n_pct, indent: 1 }
+  - { label: "Safety population", section: true }
+  - { label: "Average daily dose (mg)", section: true, indent: 1 }
+  - { analysis: avg_daily_dose, variable: AVGDD, pattern: "{N}", label: "n", indent: 2 }
+  - { analysis: avg_daily_dose, variable: AVGDD, pattern: "{mean}", label: "Mean", indent: 2 }
+  - { analysis: avg_daily_dose, variable: AVGDD, pattern: "{sd}", label: "SD", indent: 2 }
+  - { analysis: avg_daily_dose, variable: AVGDD, pattern: median, label: "Median", indent: 2 }
+  - { analysis: avg_daily_dose, variable: AVGDD, pattern: "{min}", label: "Min", indent: 2 }
+  - { analysis: avg_daily_dose, variable: AVGDD, pattern: "{max}", label: "Max", indent: 2 }
+  - { label: "Cumulative dose at end of study (mg)", section: true, indent: 1 }
+  - { analysis: total_dose, variable: CUMDOSE, pattern: "{N}", label: "n", indent: 2 }
+  - { analysis: total_dose, variable: CUMDOSE, pattern: "{mean}", label: "Mean", indent: 2 }
+  - { analysis: total_dose, variable: CUMDOSE, pattern: "{sd}", label: "SD", indent: 2 }
+  - { analysis: total_dose, variable: CUMDOSE, pattern: median, label: "Median", indent: 2 }
+  - { analysis: total_dose, variable: CUMDOSE, pattern: "{min}", label: "Min", indent: 2 }
+  - { analysis: total_dose, variable: CUMDOSE, pattern: "{max}", label: "Max", indent: 2 }
+  - { label: "Completers at Week 24", section: true }
+  - { label: "Average daily dose (mg)", section: true, indent: 1 }
+  - { analysis: avg_daily_dose_comp, variable: AVGDD, pattern: "{N}", label: "n", indent: 2 }
+  - { analysis: avg_daily_dose_comp, variable: AVGDD, pattern: "{mean}", label: "Mean", indent: 2 }
+  - { analysis: avg_daily_dose_comp, variable: AVGDD, pattern: "{sd}", label: "SD", indent: 2 }
+  - { analysis: avg_daily_dose_comp, variable: AVGDD, pattern: median, label: "Median", indent: 2 }
+  - { analysis: avg_daily_dose_comp, variable: AVGDD, pattern: "{min}", label: "Min", indent: 2 }
+  - { analysis: avg_daily_dose_comp, variable: AVGDD, pattern: "{max}", label: "Max", indent: 2 }
+  - { label: "Cumulative dose at end of study (mg)", section: true, indent: 1 }
+  - { analysis: total_dose_comp, variable: CUMDOSE, pattern: "{N}", label: "n", indent: 2 }
+  - { analysis: total_dose_comp, variable: CUMDOSE, pattern: "{mean}", label: "Mean", indent: 2 }
+  - { analysis: total_dose_comp, variable: CUMDOSE, pattern: "{sd}", label: "SD", indent: 2 }
+  - { analysis: total_dose_comp, variable: CUMDOSE, pattern: median, label: "Median", indent: 2 }
+  - { analysis: total_dose_comp, variable: CUMDOSE, pattern: "{min}", label: "Min", indent: 2 }
+  - { analysis: total_dose_comp, variable: CUMDOSE, pattern: "{max}", label: "Max", indent: 2 }
+  - { label: "Duration of treatment (days) — not in the reference table", section: true }
+  - { analysis: duration, variable: TRTDUR, pattern: "{N}", label: "n", indent: 1 }
+  - { analysis: duration, variable: TRTDUR, pattern: "{mean}", label: "Mean", indent: 1 }
+  - { analysis: duration, variable: TRTDUR, pattern: "{sd}", label: "SD", indent: 1 }
+  - { analysis: duration, variable: TRTDUR, pattern: median, label: "Median", indent: 1 }
+  - { analysis: duration, variable: TRTDUR, pattern: "{min}", label: "Min", indent: 1 }
+  - { analysis: duration, variable: TRTDUR, pattern: "{max}", label: "Max", indent: 1 }
+  - { label: "Cumulative exposure, n (%) — not in the reference table", section: true }
+  - { analysis: dur_any, variable: EXPCAT, pattern: n_pct, label: "≥ 1 day", indent: 1 }
+  - { analysis: dur_30, variable: EXPCAT, pattern: n_pct, label: "≥ 30 days", indent: 1 }
+  - { analysis: dur_90, variable: EXPCAT, pattern: n_pct, label: "≥ 90 days", indent: 1 }
+  - { analysis: dur_180, variable: EXPCAT, pattern: n_pct, label: "≥ 180 days", indent: 1 }
 variants:
   post_text: {}
   in_text:

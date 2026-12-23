@@ -5,6 +5,7 @@ population_label: "Efficacy Analysis Set"
 cutoff: "2015-02-17"
 source: "Source: adqsadas (ADAS-Cog (11) total score, PARAMCD ACTOT) and adsl, from the CDISC pilot's own ADaM package (phuse-org/phuse-scripts, MIT). Supportive analysis as specified in the CDISCPILOT01 statistical analysis plan, section 10.1.1. Reference report display: Table 14-3.11. Data cut-off: 2015-02-17."
 footnotes:
+  - "Kenward-Roger was tried (qc/mmrm-kenward-roger.R, 2 September 2026, mmrm 0.3.15): the refit reproduces the reference REML criterion to every printed digit and moves one of the five cells — the lower confidence limit of high dose against placebo prints -1.9 as the report does — but not the other four, so the model-based fit is kept and the four are stated here."
   - "[1] Mixed model for repeated measures of the change from baseline, fitted by restricted maximum likelihood with an unstructured within-subject covariance matrix. Fixed effects: treatment, site group, visit, treatment by visit, the baseline score, and the baseline score by visit."
   - "[2] Pairwise comparison of least-squares means; p-values are not adjusted for multiple comparisons."
   - "Observed cases only: 539 assessments from 234 subjects at Weeks 8, 16 and 24. The model accounts for a missing visit through the covariance structure, so no value is carried forward."

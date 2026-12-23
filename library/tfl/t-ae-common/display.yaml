@@ -3,7 +3,7 @@ title: "Treatment-Emergent Adverse Events by System Organ Class and Preferred Te
 study: CDISCPILOT01
 population_label: "Safety Analysis Set"
 cutoff: "2014-07-01"
-source: "Source: adae, adsl (pharmaverseadam). Data cut-off: 2014-07-01."
+source: "Source: adae, adsl (CDISCPILOT01 ADaM package, phuse-org/phuse-scripts). Data cut-off: 2014-07-01."
 footnotes:
   - "Subjects are counted once per system organ class and once per preferred term, regardless of how many events they reported."
   - "Percentages are based on the number of subjects in the safety analysis set for each treatment group."

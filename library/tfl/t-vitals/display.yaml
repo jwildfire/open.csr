@@ -3,7 +3,7 @@ title: "Summary of Vital Signs at Baseline and End of Treatment"
 study: CDISCPILOT01
 population_label: "Safety Analysis Set"
 cutoff: "2014-07-01"
-source: "Source: advs, adsl (pharmaverseadam). Data cut-off: 2014-07-01."
+source: "Source: advs, adsl (CDISCPILOT01 ADaM package, phuse-org/phuse-scripts). Data cut-off: 2014-07-01."
 footnotes:
   - "Treatment groups are PLANNED treatment (TRT01P). Twelve subjects in this study received a treatment other than the one they were randomised to; grouping by actual treatment (TRT01A) would give column sizes of 86, 96 and 72."
   - "Blood pressure and pulse are measured in three positions and each position is summarised as its own series: a subject's baseline after standing for three minutes is not the baseline for their supine measurement."

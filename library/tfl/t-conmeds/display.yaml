@@ -3,7 +3,7 @@ title: "Summary of Concomitant Medications (Number of Subjects)"
 study: CDISCPILOT01
 population_label: "Safety Analysis Set"
 cutoff: "2014-07-01"
-source: "Source: adcm, adsl (pharmaverseadam). Data cut-off: 2014-07-01."
+source: "Source: adcm, adsl (CDISCPILOT01 ADaM package, phuse-org/phuse-scripts). Data cut-off: 2014-07-01."
 footnotes:
   - "Treatment groups are PLANNED treatment (TRT01P). Twelve subjects in this study received a treatment other than the one they were randomised to; grouping by actual treatment (TRT01A) would give column sizes of 86, 96 and 72."
   - "A subject is counted once per therapeutic class and once per coded medication, however many records they have. Class counts are therefore not the sum of the medication counts beneath them."

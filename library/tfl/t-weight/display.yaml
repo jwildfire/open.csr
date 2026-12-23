@@ -3,7 +3,7 @@ title: "Summary of Weight and Weight Change from Baseline at End of Treatment"
 study: CDISCPILOT01
 population_label: "Safety Analysis Set"
 cutoff: "2014-07-01"
-source: "Source: advs, adsl (pharmaverseadam). Data cut-off: 2014-07-01."
+source: "Source: advs, adsl (CDISCPILOT01 ADaM package, phuse-org/phuse-scripts). Data cut-off: 2014-07-01."
 footnotes:
   - "Treatment groups are PLANNED treatment (TRT01P). Twelve subjects in this study received a treatment other than the one they were randomised to; grouping by actual treatment (TRT01A) would give column sizes of 86, 96 and 72."
   - "Baseline is the subject's observed Week 0 weight. Change from baseline is that subject's value minus that baseline, so a subject with no Week 0 weight contributes to the weight rows but not to the change rows."
@@ -59,10 +59,24 @@ rows:
   - { analysis: chg_eot, variable: CHGBL, pattern: median, label: "Median", indent: 2 }
   - { analysis: chg_eot, variable: CHGBL, pattern: range, label: "Min, Max", indent: 2 }
 variants:
-  # post_text only. The reference report's in-text weight table is a genuine
-  # reduction of this one -- baseline and change means, nothing else -- and a
-  # variant cannot express that: `variants` can retitle, add footnotes and apply a
-  # percentage threshold, and none of those subsets rows of a continuous summary.
-  # An in_text variant here would have been this whole table under a title that
-  # said "summary", which is worse than not having one.
   post_text: {}
+  # The report's in-text Table 12-4: n and mean per arm for baseline weight and
+  # the change from baseline at Week 24 and at end of treatment.
+  in_text:
+    title: "Summary of Change from Baseline in Weight"
+    columns:
+      order:
+        - { label: "Placebo n", group: Placebo, pattern: "{N}" }
+        - { label: "Placebo Mean", group: Placebo, pattern: "{mean}" }
+        - { label: "Low Dose n", group: "Xanomeline Low Dose", pattern: "{N}" }
+        - { label: "Low Dose Mean", group: "Xanomeline Low Dose", pattern: "{mean}" }
+        - { label: "High Dose n", group: "Xanomeline High Dose", pattern: "{N}" }
+        - { label: "High Dose Mean", group: "Xanomeline High Dose", pattern: "{mean}" }
+    format:
+      digits:
+        mean: 1
+    rows:
+      - { label: "Weight (kg)", section: true }
+      - { analysis: wt_bl, variable: AVAL, pattern: "{N}", label: "Baseline", indent: 1 }
+      - { analysis: chg_wk24, variable: CHGBL, pattern: "{N}", label: "Change at Week 24", indent: 1 }
+      - { analysis: chg_eot, variable: CHGBL, pattern: "{N}", label: "Change at End of Treatment", indent: 1 }

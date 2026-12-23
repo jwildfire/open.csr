@@ -3,7 +3,7 @@ title: "Overview of Treatment-Emergent Adverse Events"
 study: CDISCPILOT01
 population_label: "Safety Analysis Set"
 cutoff: "2014-07-01"
-source: "Source: adae, adsl (pharmaverseadam). Data cut-off: 2014-07-01."
+source: "Source: adae, adsl (CDISCPILOT01 ADaM package, phuse-org/phuse-scripts). Data cut-off: 2014-07-01."
 footnotes:
   - "A treatment-emergent adverse event is an event with TRTEMFL = 'Y'."
   - "Percentages are based on the number of subjects in the safety analysis set for each treatment group."
